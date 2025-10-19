@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elastisitas Harga - Cek Sensi Pembeli Lu!</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container container-main py-4">
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="emoji floating">💸📊</div>
+        <h1 class="hero-title">Cek Seberapa Sensi Pembeli Lu!</h1>
+        <p class="hero-subtitle">
+          Naikin harga dikit, pembeli kabur? Tau dong elastisitas harga biar ga
+          salah strategi 💯
+        </p>
+
+        <div class="social-proof">
+          <div class="stat">
+            <div class="stat-number text-primary">10K+</div>
+            <div class="stat- text-primary text-dark">Business Owners</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number text-primary">98%</div>
+            <div class="stat-label text-primary text-dark">Kepuasan</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number text-primary">5 Menit</div>
+            <div class="stat-label text-primary text-dark">Cepat & Mudah</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="step-indicator">
+        <div class="step active" id="step1">
+          <div class="step-number">1</div>
+          <div class="step-label">Data Barang</div>
+        </div>
+        <div class="step" id="step2">
+          <div class="step-number">2</div>
+          <div class="step-label">Data Harga</div>
+        </div>
+        <div class="step" id="step3">
+          <div class="step-number">3</div>
+          <div class="step-label">Hasil Gokil</div>
+        </div>
+      </div>
+
+      <!-- Step 1: Quantity Data -->
+      <div class="card" id="quantityStep">
+        <div class="card-header">
+          <i class="bi bi-cart-check me-2"></i> Data Barang Lu
+        </div>
+        <div class="card-body p-4">
+          <p class="text-muted mb-4">
+            Masukin data jumlah barang sebelum & sesudah harga berubah. Jangan
+            asal ngarang ya! 📦
+          </p>
+
+          <div class="row">
+            <div class="col-md-6 mb-4">
+              <label for="q1" class="form-label fw-semibold"
+                >Q1 - Jumlah Awal</label
+              >
+              <div class="input-group">
+                <span class="input-group-text"
+                  ><i class="bi bi-box-seam"></i
+                ></span>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="q1"
+                  placeholder="Contoh: 100 unit"
+                />
+              </div>
+              <div class="form-text">Jumlah barang sebelum harga diubah</div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+              <label for="q2" class="form-label fw-semibold"
+                >Q2 - Jumlah Baru</label
+              >
+              <div class="input-group">
+                <span class="input-group-text"
+                  ><i class="bi bi-box-arrow-in-down"></i
+                ></span>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="q2"
+                  placeholder="Contoh: 80 unit"
+                />
+              </div>
+              <div class="form-text">Jumlah barang setelah harga diubah</div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-end mt-4">
+            <button class="btn btn-primary" id="nextToPrice">
+              Gaskeun! <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Price Data -->
+      <div class="card hidden" id="priceStep">
+        <div class="card-header">
+          <i class="bi bi-currency-dollar me-2"></i> Data Harga Barang
+        </div>
+        <div class="card-body p-4">
+          <p class="text-muted mb-4">
+            Sekarang masukin data harga sebelum & sesudah perubahan. Jujur ya
+            jangan boong! 💰
+          </p>
+
+          <div class="row">
+            <div class="col-md-6 mb-4">
+              <label for="p1" class="form-label fw-semibold"
+                >P1 - Harga Awal</label
+              >
+              <div class="input-group">
+                <span class="input-group-text">Rp</span>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="p1"
+                  placeholder="Contoh: 50000"
+                />
+              </div>
+              <div class="form-text">Harga sebelum diubah</div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+              <label for="p2" class="form-label fw-semibold"
+                >P2 - Harga Baru</label
+              >
+              <div class="input-group">
+                <span class="input-group-text">Rp</span>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="p2"
+                  placeholder="Contoh: 60000"
+                />
+              </div>
+              <div class="form-text">Harga setelah diubah</div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <button class="btn btn-outline-primary" id="backToQuantity">
+              <i class="bi bi-arrow-left me-2"></i> Eh, Balik Dulu
+            </button>
+            <button class="btn btn-primary pulse" id="calculateElasticity">
+              Hitung Sekarang! <i class="bi bi-lightning-charge ms-2"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Results -->
+      <div class="card hidden" id="resultsStep">
+        <div class="card-header">
+          <i class="bi bi-graph-up-arrow me-2"></i> Hasil Analisis Elastisitas
+        </div>
+        <div class="card-body p-4">
+          <div class="text-center mb-5">
+            <div class="emoji" id="resultEmoji">😎</div>
+            <h2 class="result-highlight" id="epValue">0.00</h2>
+            <span class="category-badge bg-warning text-dark" id="epCategory"
+              >Netral</span
+            >
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <div class="result-card">
+                <h5 class="fw-semibold">Perubahan Kuantitas</h5>
+                <h3 class="text-primary fw-bold" id="deltaQResult">0%</h3>
+                <small class="text-muted">Naik/turunnya jumlah barang</small>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="result-card">
+                <h5 class="fw-semibold">Perubahan Harga</h5>
+                <h3 class="text-primary fw-bold" id="deltaPResult">0%</h3>
+                <small class="text-muted">Naik/turunnya harga</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <h5 class="fw-bold mb-3">
+              <i class="bi bi-chat-quote me-2"></i> Artinya Apa Nih?
+            </h5>
+            <p id="interpretationText" class="mb-0">
+              Elastisitas harga permintaan ngukur seberapa sensi pembeli sama
+              perubahan harga.
+            </p>
+          </div>
+
+          <div
+            class="info-box"
+            style="
+              background: rgba(255, 107, 157, 0.08);
+              border-left-color: var(--accent);
+            "
+          >
+            <h5 class="fw-bold mb-3">
+              <i class="bi bi-lightbulb me-2"></i> Saran Buat Lu
+            </h5>
+            <p id="recommendationText" class="mb-0">
+              Masukin data dulu buat dapetin saran yang tepat!
+            </p>
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <button class="btn btn-outline-primary" id="backToPrice">
+              <i class="bi bi-arrow-left me-2"></i> Cek Lagi Deh
+            </button>
+            <button class="btn btn-primary" id="newAnalysis">
+              Analisis Baru <i class="bi bi-arrow-repeat ms-2"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <p>
+          © 2023 Elastisitas Harga - Biar ga salah strategi, cek dulu sensi
+          pembeli! 🚀
+        </p>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
